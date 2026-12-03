@@ -1,0 +1,34 @@
+body {
+	margin: 0;
+	background: #1a535c;
+}
+
+/* Grid centers the drawing without tying it to a particular screen size */
+main {
+	display: grid;
+	place-items: center;
+	min-height: 100svh;
+}
+
+.candy-cane {
+	width: 6em;
+	height: 12em;
+	font-size: min(1rem, 12vw, 6svh);
+	/* Every length uses em, so even a tiny viewport gets the whole candy */
+	background: repeating-linear-gradient(
+		40deg,
+		#fff 0 1em,
+		#ff0054 1.1em 2em,
+		#fff 2.1em
+	);
+	/* Add a half-ring, straight sections and circular caps to one mask */
+	mask:
+		radial-gradient(circle at 50% 100%, transparent 0.99em, #000 1em 2.99em, transparent 3em)
+			0 0 / 6em 3em,
+		linear-gradient(#000 0 0) 0 3em / 2em 1em,
+		radial-gradient(circle, #000 0.99em, transparent 1em) 0 3em / 2em 2em,
+		linear-gradient(#000 0 0) 100% 3em / 2em 8em,
+		radial-gradient(circle, #000 0.99em, transparent 1em) 100% 100% / 2em 2em;
+	mask-repeat: no-repeat;
+}
+/* One continuous background keeps the hook and stem in stripe. No candy surgery */
